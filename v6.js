@@ -66,7 +66,7 @@
   const promo = (img, t, d, b, wide) => `<aside class="promo${wide ? ' big rv' : ''}"><img src="${img}" alt="" loading="lazy" width="666" height="1000"><div><h2>${t}</h2><p>${d}</p>${b}</div></aside>`;
   // رأس قسم واحد لكل الصفحات: عنوان وسطر تحته، والإجراء في الطرف المقابل
   const hd = (t, s, a = '', id = '') => `<div class="hd rv"><div><h2${id && ` id="${id}"`}>${t}</h2><p>${s}</p></div>${a}</div>`;
-  const PERK = [['truck', 'شحن مجاني', 'للطلبات من 699 ريال'], ['fit', 'مقاسات واسعة', 'من XS إلى XXXXL بالسنتيمتر'], ['split', 'قسّمي المبلغ', 'على 4 دفعات'], ['seal', 'متجر موثّق', 'لدى منصة الأعمال']];
+  const PERK = [['truck', 'شحن مجاني', 'من 699 ريال'], ['fit', 'مقاسات واسعة', 'من XS إلى XXXXL بالسنتيمتر'], ['split', 'قسّمي المبلغ', 'على 4 دفعات'], ['seal', 'متجر موثّق', 'لدى منصة الأعمال']];
   function home() {
     const best = inC('best').filter(p => !['852223900', '1831896519'].includes(p.id)).slice(0, 8), N = by['852223900'], U = by['687013286'];
     return `
@@ -118,7 +118,7 @@
     return `<div class="wrap"><div class="ph1"><div><p class="crumb"><a href="#/">الرئيسية</a> / <a href="#/c/all">التسوق</a></p><h1>${c === 'all' ? 'التشكيلة' : CN[c]}</h1><p>${c === 'sale' ? 'المنتجات المخفّضة لا تُستبدل ولا تُسترجع.' : c === 'fav' ? 'الفساتين التي حفظتِها.' : 'للسهرات والخطوبة والأعياد، ومقاساتها بالسنتيمتر.'}</p></div>
         ${c === 'fav' ? '' : promo(im(D.id, 0), 'رونا الأحمر', `${R(D.p)} بدلاً من ${n(D.r)}`, `<a class="lk" href="#/p/${D.id}">شوفي الفستان</a>`)}</div>
       <nav class="tabs" aria-label="الأقسام">${[['all', 'كل الفساتين'], ...CATS].map(x => `<a href="#/c/${x[0]}" ${x[0] === c ? 'aria-current="page"' : ''}>${x[1]}</a>`).join('')}</nav>
-      <div class="tools">${sel('size', 'المقاس', Object.keys(SZ).map(z => [z, z]), flt.size)}${sel('col', 'اللون', COL.map(z => [z, z]), flt.col)}${sel('price', 'السعر', Object.entries(PR).map(([k, v]) => [k, v[0]]), flt.price)}
+      <div class="tools">${sel('size', 'المقاس', Object.keys(SZ).map(z => [z, z]), flt.size)}${sel('col', 'اللون', COL.map(z => [z, z]), flt.col)}${sel('price', 'السعر', Object.entries(PR).map(([k, v]) => [k, v[0].replace(' إلى ', '-')]), flt.price)}
         <label class="so"><span>الترتيب</span><select class="fs" data-flt="sort">${[['def', 'المتوفر أولاً'], ['lo', 'الأقل سعراً'], ['hi', 'الأعلى سعراً']].map(z => `<option value="${z[0]}" ${flt.sort === z[0] ? 'selected' : ''}>${z[1]}</option>`).join('')}</select></label></div>
       <div class="cn" aria-live="polite"><span>${count(l.length)}</span>${['size', 'col', 'price'].filter(k => flt[k]).map(k => { const t = k === 'price' ? PR[flt.price][0] + ' ريال' : flt[k]; return `<button class="tag" data-off="${k}" aria-label="إزالة ${t}">${t}${ic('x')}</button>` }).join('')}${on ? '<button class="tl" data-clear>إلغاء التصفية</button>' : ''}</div>
       ${l.length ? `<ul class="grid">${l.map((p, i) => card(p, i)).join('')}</ul>` : `<div class="none"><h2>${c === 'fav' && !on ? 'ما حفظتِ فساتين بعد' : 'لا يوجد فستان بهذه المواصفات'}</h2><p>${c === 'fav' && !on ? 'اضغطي على القلب فوق أي فستان ليظهر هنا.' : 'جرّبي لوناً أو مقاساً آخر.'}</p>${on ? '' : '<a class="btn" href="#/c/all">كل الفساتين</a>'}</div>`}</div>`;
