@@ -101,7 +101,7 @@
     <section class="hero" aria-label="أحدث الإطلالات">${SL.map(([id, t, c], i) => `<div class="sl${i ? '' : ' on'}" ${i ? 'inert' : ''}>${[1, 0, 2].map(k => `<img class="k${k}" src="${im(id, k)}" alt="${k ? '' : full(by[id])}" width="1000" height="1250" ${i ? 'loading="lazy"' : k ? '' : 'fetchpriority="high"'}>`).join('')}<div class="tx">${i ? `<h2>${t}</h2>` : `<h1>${t}</h1>`}<a class="btn w" href="#/c/${c}">${c === 'all' ? 'تسوّقي الآن' : 'شوفي ' + CN[c]}</a></div></div>`).join('')}
       <div class="hp"><button class="ib" data-hero="-1" aria-label="الإطلالة السابقة">${ic('go')}</button><a href="#/p/${SL[0][0]}">${full(by[SL[0][0]])}</a><button class="ib" data-hero="1" aria-label="الإطلالة التالية">${ic('go')}</button><button class="ib" data-hstop aria-label="إيقاف التبديل">${ic('pause')}</button></div></section>
 
-    <nav class="cir" aria-label="الأقسام"><ul>${CATS.map(c => `<li><a href="#/c/${c[0]}"><span><img src="img/${c[2]}s.webp" alt="" width="130" height="130"></span>${c[1]}</a></li>`).join('')}</ul></nav>
+    <nav class="cir" aria-label="الأقسام"><ul>${[['eid', '1128641307-1'], ['long', '852223900-1'], ['midi', '425022835-1'], ['naim', '2013857411-1'], ['mat', '1997586975-0'], ['jal', '364606712-1']].map(c => `<li><a href="#/c/${c[0]}"><span><img src="img/${c[1]}s.webp" alt="" width="140" height="140"></span>${CN[c[0]]}</a></li>`).join('')}</ul></nav>
 
     <section class="sec wrap">${hd('أحدث التشكيلة', 'فساتين وصلت حديثاً')}${reel(fresh.map((p, i) => card(p, i)).join(''), 'c4', 'أحدث التشكيلة')}<p class="mid">${pill('#/c/new', 'كل الجديد')}</p></section>
 
