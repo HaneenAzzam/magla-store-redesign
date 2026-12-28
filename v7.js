@@ -241,13 +241,30 @@
       on ? v.play().catch(() => { if (snd) { snd = false; v.muted = true; v.play().catch(() => { }) } }) : v.pause();
       a.innerHTML = ic(stop ? 'play' : 'pause'); a.setAttribute('aria-label', (stop ? 'تشغيل' : 'إيقاف') + ' فيديو ' + by[VID[i]].n); if (b) { b.innerHTML = ic(snd ? 'snd' : 'mute'); b.setAttribute('aria-label', snd ? 'كتم الصوت' : 'تشغيل الصوت') }
     });
-    const set = i => { if (i === cur) return; cur = i; $('.vc').textContent = `${i + 1} من ${L.length}`; $('[data-vgo="-1"]').disabled = !i; $('[data-vgo="1"]').disabled = i === L.length - 1; sync() };
+    const set = i => { if (i === cur) return; cur = i; $('.vc').textContent = `${i + 1} من ${L.length}`; sync() };
+    // العرض دائري: ننقل البطاقات البعيدة من طرف لآخر حتى يبقى فيديو على الجهتين دائماً
+    let hold = false;
+    const ring = () => {
+      const C = [...t.children], at = C.indexOf(L[cur]), n = C.length, need = Math.min(Math.floor((n - 1) / 2), Math.ceil(t.clientWidth / 2 / L[cur].offsetWidth) + 1);
+      if (at >= need && n - 1 - at >= need) return;
+      const x = L[cur].getBoundingClientRect().left, mid = n >> 1;
+      t.style.scrollSnapType = 'none';
+      if (at < mid) for (let k = at; k < mid; k++) t.prepend(t.lastElementChild); else for (let k = at; k > mid; k--) t.append(t.firstElementChild);
+      t.scrollLeft += L[cur].getBoundingClientRect().left - x; t.style.scrollSnapType = '';
+    };
     const near = () => { const m = t.getBoundingClientRect(), c = m.left + m.width / 2; let b = 0, d = 1e9; L.forEach((li, i) => { const r = li.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - c); if (x < d) { d = x; b = i } }); return b };
-    t.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(() => set(near()), 110) }, { passive: true });
+    // بعد ضغطة زر نكمل إلى الفيديو المطلوب، وبعد السحب باليد نأخذ الأقرب للوسط
+    let aim = false;
+    const settle = () => { if (aim) { const r = L[cur].getBoundingClientRect(), m = t.getBoundingClientRect(); if (Math.abs(r.left + r.width / 2 - m.left - m.width / 2) > 3) return mid(L[cur], 'smooth'); aim = false } set(near()); if (!hold) ring() };
+    t.addEventListener('wheel', () => aim = false, { passive: true });
+    t.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(settle, 110) }, { passive: true });
+    t.addEventListener('touchstart', () => { hold = true; aim = false }, { passive: true }); ['touchend', 'touchcancel'].forEach(k => t.addEventListener(k, e => { hold = e.touches.length > 0; t.dispatchEvent(new Event('scroll')) }, { passive: true }));
     t.addEventListener('click', e => { const li = e.target.closest('.vt li'), i = L.indexOf(li); if (i >= 0 && i !== cur) return vgo(i); if (e.target.closest('[data-vsnd]')) snd = !snd; else if (e.target.closest('[data-vplay],video')) stop = !stop; else return; sync() });
     t.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); vgo(cur + d) } });
-    vgo = i => { i = Math.max(0, Math.min(L.length - 1, i)); const li = L[i], far = Math.abs(i - cur) > 1; t.scrollTo({ left: li.offsetLeft - (t.clientWidth - li.offsetWidth) / 2, behavior: far || stop ? 'instant' : 'smooth' }); set(i) };
-    vgo.step = d => vgo(cur + d); vgo(innerWidth < 768 ? 0 : 2);
+    const mid = (li, b) => t.scrollTo({ left: li.offsetLeft - (t.clientWidth - li.offsetWidth) / 2, behavior: b });
+    vgo = i => { i = (i + L.length) % L.length; ring(); const C = [...t.children], far = Math.abs(C.indexOf(L[i]) - C.indexOf(L[cur])) > 2; mid(L[i], far || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'); aim = true; set(i) };
+    vgo.step = d => vgo(cur + d); set(0); ring(); mid(L[0], 'instant');
+    let tw = t.clientWidth; new ResizeObserver(() => { if (t.clientWidth === tw || !t.isConnected) return; tw = t.clientWidth; ring(); mid(L[cur], 'instant') }).observe(t);
     new IntersectionObserver(e => { seen = e[0].isIntersecting; sync() }, { threshold: .35 }).observe(t);
   }
   /* ---------- البانر: يتبدّل كل 6 ثوانٍ، ويتوقف إذا لمسته الزائرة ---------- */

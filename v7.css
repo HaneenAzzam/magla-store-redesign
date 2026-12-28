@@ -98,9 +98,9 @@ details p .lk{min-height:0;display:inline}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(:focus-visible)>i svg{outline:2px solid var(--ink);outline-offset:3px}.tg{position:absolute;bottom:14px;background:#0009;color:#fff;border-radius:20px;font-size:var(--s);line-height:32px;padding:0 14px;direction:rtl}.tg.a{left:14px}.tg.b{right:14px}
 
 /* الفيديوهات */
-.vt{--w:min(74vw,320px);display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;padding-inline:calc(50% - var(--w)/2)}.vt::-webkit-scrollbar{display:none}.vt li{flex:none;width:var(--w);aspect-ratio:9/16;scroll-snap-align:center;position:relative;border-radius:var(--r);overflow:hidden;background:#222;transform:scale(.93);transition:transform .5s var(--soft)}.vt li.on{transform:none}
+.vt{--w:min(74vw,320px);display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;padding-inline:calc(50% - var(--w)/2)}.vt::-webkit-scrollbar{display:none}.vt li{flex:none;width:var(--w);aspect-ratio:9/16;scroll-snap-align:center;scroll-snap-stop:always;position:relative;border-radius:var(--r);overflow:hidden;background:#222;transform:scale(.93);transition:transform .5s var(--soft)}.vt li.on{transform:none}
 .vt video{height:100%;cursor:pointer}.vb{position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;opacity:0;transition:opacity .3s}.vb .ib{background:#0007;color:#fff}.on .vb{opacity:1}.vt .mini{position:absolute;inset:auto 10px 10px;border:0}
-.vp,.vc{display:flex;align-items:center;justify-content:center}.vp{width:max-content;margin:20px auto 0;border:1px solid var(--line);border-radius:30px;font-size:var(--s)}.vc{min-width:76px}.vp button:disabled{opacity:.3}
+.vp,.vc{display:flex;align-items:center;justify-content:center}.vp{width:max-content;margin:20px auto 0;border:1px solid var(--line);border-radius:30px;font-size:var(--s)}.vc{min-width:76px}
 
 /* عن ماقلا */
 .abt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}.abt>div{grid-column:1/-1;grid-row:1;text-align:center;margin-bottom:22px}.abt h2{line-height:1.6}.abt h2 span{color:#858585}.abt .btn{margin-top:18px}.abt img{border-radius:var(--r);aspect-ratio:3/4;object-position:50% 12%}.abt .f2{aspect-ratio:3/4.7}
