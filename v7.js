@@ -5,11 +5,14 @@
   document.documentElement.classList.add('js');
 
   /* ---------- بيانات المتجر ---------- */
+  // ترتيب الأقسام كما طلبته صاحبة المتجر، ثم الأقسام الإضافية
+  const SUB = { eve: ['long', 'midi'] }, MAIN = ['eve', 'naim', 'jal', 'eid', 'sale'];
   const CATS = [
-    ['eve', 'فساتين سهرة', '1829927516-0'], ['new', 'وصل حديثاً', '1831896519-0'], ['best', 'الأكثر مبيعاً', '475275068-0'],
-    ['eng', 'خطوبة', '741653752-0'], ['midi', 'فساتين ميدي', '463883287-0'], ['jal', 'جلابيات', '434708126-0'],
-    ['mat', 'فساتين حوامل', '1997586975-0'], ['sale', 'عروض', '620960799-0']];
-  const CN = Object.fromEntries(CATS.map(c => [c[0], c[1]])); CN.fav = 'المفضلة'; CN.all = 'كل الفساتين';
+    ['eve', 'فساتين سهرة', '852223900-1'], ['naim', 'فساتين ناعمة', '2013857411-1'], ['jal', 'جلابيات', '364606712-1'], ['eid', 'أطقم العيد', '1128641307-1'], ['sale', 'العروض والتخفيضات', '620960799-0'],
+    ['new', 'وصل حديثاً', '1480092490-1'], ['best', 'الأكثر مبيعاً', '1829927516-0'], ['eng', 'خطوبة', '741653752-0'], ['mat', 'فساتين حوامل', '1997586975-0']];
+  const SUBN = { long: ['فساتين سهرة طويلة', '1829927516-0'], midi: ['فساتين سهرة ميدي', '425022835-1'] };
+  P.forEach(p => { const a = k => p.c.includes(k) || p.c.push(k); if (p.c.includes('eve') && !p.c.includes('midi')) a('long'); if (p.c.includes('midi')) a('eve'); if (['1368692734', '1123138634'].includes(p.id)) a('naim'); if (p.id === '1128641307') p.c.unshift('eid') });
+  const CN = Object.fromEntries(CATS.map(c => [c[0], c[1]])); for (const k in SUBN) CN[k] = SUBN[k][0]; CN.fav = 'المفضلة'; CN.all = 'كل الفساتين';
   // دليل مقاسات ماقلا بالإنش: الصدر، الخصر، الأرداف
   const SZ = { XS: [30, 24, 32], S: [32, 26, 34], M: [34, 28, 36], L: [36, 30, 38], XL: [38, 32, 40], XXL: [40, 34, 42], XXXL: [42, 36, 44], XXXXL: [44, 38, 46] };
   const cm = i => Math.round(i * 2.54), FREE = 699, WA = 'https://wa.me/966575869428', SITE = 'https://magla-dresses.com';
@@ -46,17 +49,19 @@
 
   /* ---------- قطع مشتركة ---------- */
   const heart = p => `<button class="ib fav" data-fav="${p.id}" aria-pressed="${fav.includes(p.id)}" aria-label="حفظ ${p.n} في المفضلة">${ic('heart')}</button>`;
-  const HEX = { 'أحمر': '#B5121F', 'أسود': '#1A1A1A', 'أبيض': '#F4F0E8', 'بيج': '#D9C6A8', 'أخضر': '#6B7848', 'وردي': '#E3A7B2', 'أزرق': '#5C7FA8', 'بني': '#5B3A2B', 'أصفر': '#EFD98A' };
+  const HEX = { 'أحمر': '#B5121F', 'أسود': '#1A1A1A', 'أبيض': '#F4F0E8', 'بيج': '#D9C6A8', 'أخضر': '#6B7848', 'وردي': '#E3A7B2', 'أزرق': '#5C7FA8', 'بني': '#5B3A2B', 'أصفر': '#EFD98A', 'بنفسجي': '#4B2A55' };
   // لون أدق من وصف الفستان، لأن الكحلي والتيفاني كلاهما مصنّف أزرق
-  const FINE = [['كحلي', '#1E2A44'], ['تيفاني', '#9CC3C0'], ['برغندي', '#6A1226'], ['برقندي', '#6A1226'], ['لحمي', '#D9B69C'], ['كريمي', '#EFE3CB'], ['أوف وايت', '#F4F0E8'], ['زيتي', '#6B7848'], ['بترولي', '#1C5A72'], ['برتقالي', '#B9502B']];
+  const FINE = [['زيتي', '#6B7848'], ['كحلي', '#1E2A44'], ['تيفاني', '#9CC3C0'], ['برغندي', '#6A1226'], ['برقندي', '#6A1226'], ['لحمي', '#D9B69C'], ['كريمي', '#EFE3CB'], ['أوف وايت', '#F4F0E8'], ['زيتي', '#6B7848'], ['بترولي', '#1C5A72'], ['سماوي', '#8FB4D1'], ['نيلي', '#2239B8'], ['فستقي', '#C5CC9A'],  ['برتقالي', '#B9502B']];
   const tint = p => (FINE.find(f => p.s.includes(f[0])) || [0, HEX[p.col] || '#ddd'])[1];
   const cut = p => p.r > p.p ? Math.round((1 - p.p / p.r) * 100) : 0;
   const count = k => k === 1 ? 'فستان واحد' : k === 2 ? 'فستانان' : k <= 10 ? k + ' فساتين' : k + ' فستاناً';
   const inC = c => P.filter(p => p.c.includes(c));
+  const UNIT = { jal: ['جلابية واحدة', 'جلابيتان', 'جلابيات', 'جلابية'], eid: ['طقم واحد', 'طقمان', 'أطقم', 'طقماً'] };
+  const cnt = (c, k = inC(c).length) => { const u = UNIT[c]; return !u ? count(k) : k < 3 && k ? u[k - 1] : `${k} ${k <= 10 ? u[2] : u[3]}` };
   const card = (p, i = 0) => {
     const a = avail(p), off = cut(p);
     return `<li class="card rv" style="--d:${i % 4 * 70}ms"><div class="ph"><img src="${im(p.id, 0, 's')}" alt="${full(p)}، ${p.s}" loading="lazy" width="520" height="650">${p.k > 1 ? `<img class="alt" src="${im(p.id, 1, 's')}" alt="" loading="lazy" width="520" height="650">` : ''}${off ? `<span class="bg off">خصم ${off}%</span>` : p.c.includes('new') && route()[1] !== 'new' ? '<span class="bg">جديد</span>' : ''}</div>${heart(p)}<button class="ib pk1" data-pick="${p.id}" aria-label="اختاري مقاس ${p.n}">${ic('bag')}</button>
-      <h3><a href="#/p/${p.id}">${p.n}</a></h3>${price(p)}<p class="ds"><i style="background:${tint(p)}"></i>${p.s}</p>${a.length <= 2 ? `<p class="low">بقي مقاس ${a.map(z => z[0]).join(' و')} فقط</p>` : ''}</li>`
+      <h3><a href="#/p/${p.id}">${p.n}</a></h3>${price(p)}<p class="ds"><i style="background:${tint(p)}"></i>${p.s}</p>${a.length <= 2 && p.z.length > 2 ? `<p class="low">بقي مقاس ${a.map(z => z[0]).join(' و')} فقط</p>` : ''}</li>`
   };
   // صف فستان صغير: صورة واسم وسعر وزر إضافة
   const mini = p => `<div class="mini"><a href="#/p/${p.id}"><img src="${im(p.id, 0, 's')}" alt="" loading="lazy" width="80" height="100"><span><b>${p.n}</b><small>${p.s}</small>${price(p)}</span></a><button class="ib dk" data-pick="${p.id}" aria-label="اختاري مقاس ${p.n}">${ic('plus')}</button></div>`;
@@ -76,11 +81,11 @@
 
   /* ---------- الرئيسية ---------- */
   const SL = [['852223900', 'أناقة تليق بأجمل لحظاتك', 'all'], ['2003031962', 'مخمل وذهب لليلة كبيرة', 'eve'], ['1831896519', 'إطلالة خطوبتك تبدأ هنا', 'eng']];
-  const TINT = { 'أحمر': '687013286-1', 'أخضر': '852223900-1', 'أسود': '2003031962-1', 'أبيض': '1831896519-1', 'بيج': '221796130-1', 'وردي': '741653752-1', 'أصفر': '1480092490-1', 'أزرق': '2109545017-0', 'بني': '1750397130-1' };
-  const DIM = { eve: '221796130-4', eng: '1831896519-1', midi: '1553548392-0', jal: '434708126-0', mat: '1997586975-0' };
+  const TINT = { 'أحمر': '687013286-1', 'أخضر': '852223900-1', 'أسود': '2003031962-1', 'أبيض': '1831896519-1', 'بيج': '221796130-1', 'وردي': '741653752-1', 'أصفر': '1480092490-1', 'أزرق': '2109545017-0', 'بني': '1750397130-1', 'بنفسجي': '1722716527-0' };
+  const DIM = { eve: '221796130-4', naim: '802043704-3', jal: '1847376537-4', eng: '1831896519-1', mat: '1997586975-0' };
   const FB = ['1829927516', '475275068', '540639496'];
   let tabC = 'eve', fb = FB[0];
-  const tabP = c => `<a class="bn" href="#/c/${c}"><img src="img/${DIM[c]}.webp" alt="" loading="lazy" width="1000" height="1250"><span><b>${CN[c]}</b><small>${count(inC(c).length)}<em>عرض الكل</em></small></span></a>${reel((inC(c).length > 4 ? inC(c).filter(p => !DIM[c].startsWith(p.id)) : inC(c)).slice(0, 8).map((p, i) => card(p, i)).join(''), 'c2', CN[c])}`;
+  const tabP = c => `<a class="bn" href="#/c/${c}"><img src="img/${DIM[c]}.webp" alt="" loading="lazy" width="1000" height="1250"><span><b>${CN[c]}</b><small>${cnt(c)}<em>عرض الكل</em></small></span></a>${reel((inC(c).length > 4 ? inC(c).filter(p => !DIM[c].startsWith(p.id)) : inC(c)).slice(0, 8).map((p, i) => card(p, i)).join(''), 'c2', CN[c])}`;
   const cmp = id => { const p = by[id]; return `<div class="cmp" style="--x:50%"><img src="${im(id, 1)}" alt="${full(p)} من الخلف" loading="lazy" width="1000" height="1250"><img class="fr" src="${im(id, 0)}" alt="${full(p)} من الأمام" loading="lazy" width="1000" height="1250"><span class="tg a">من الأمام</span><span class="tg b">من الخلف</span><i>${ic('swap')}</i><input type="range" min="0" max="100" value="50" aria-label="حرّكي لرؤية ${full(p)} من الأمام والخلف"></div>` };
   const FAQ = [
     ['كيف أعرف مقاسي؟', 'قيسي الصدر والخصر والأرداف بالسنتيمتر، واكتبيها في <button class="lk" data-open="finder">حاسبة المقاس</button>. نعطيك المقاس المناسب من جدول ماقلا.'],
@@ -96,12 +101,12 @@
     <section class="hero" aria-label="أحدث الإطلالات">${SL.map(([id, t, c], i) => `<div class="sl${i ? '' : ' on'}" ${i ? 'inert' : ''}>${[1, 0, 2].map(k => `<img class="k${k}" src="${im(id, k)}" alt="${k ? '' : full(by[id])}" width="1000" height="1250" ${i ? 'loading="lazy"' : k ? '' : 'fetchpriority="high"'}>`).join('')}<div class="tx">${i ? `<h2>${t}</h2>` : `<h1>${t}</h1>`}<a class="btn w" href="#/c/${c}">${c === 'all' ? 'تسوّقي الآن' : 'شوفي ' + CN[c]}</a></div></div>`).join('')}
       <div class="hp"><button class="ib" data-hero="-1" aria-label="الإطلالة السابقة">${ic('go')}</button><a href="#/p/${SL[0][0]}">${full(by[SL[0][0]])}</a><button class="ib" data-hero="1" aria-label="الإطلالة التالية">${ic('go')}</button><button class="ib" data-hstop aria-label="إيقاف التبديل">${ic('pause')}</button></div></section>
 
-    <nav class="cir" aria-label="الأقسام"><ul>${CATS.map(c => `<li><a href="#/c/${c[0]}"><span><img src="img/${{ eve: '852223900-1', best: '1829927516-0', new: '1480092490-1' }[c[0]] || c[2]}s.webp" alt="" width="130" height="130"></span>${c[1]}</a></li>`).join('')}</ul></nav>
+    <nav class="cir" aria-label="الأقسام"><ul>${CATS.map(c => `<li><a href="#/c/${c[0]}"><span><img src="img/${c[2]}s.webp" alt="" width="130" height="130"></span>${c[1]}</a></li>`).join('')}</ul></nav>
 
     <section class="sec wrap">${hd('أحدث التشكيلة', 'فساتين وصلت حديثاً')}${reel(fresh.map((p, i) => card(p, i)).join(''), 'c4', 'أحدث التشكيلة')}<p class="mid">${pill('#/c/new', 'كل الجديد')}</p></section>
 
     <section class="sec wrap find">${hd('لكل مناسبة فستانها', '', pill('#/c/all', 'كل الأقسام'), 'st')}
-      ${reel([['eng', '1094073018-1'], ['eve', '852223900-0'], ['midi', '1123138634-1'], ['jal', '1675909354-0'], ['mat', '1058381480-0']].map(([c, s], i) => `<li class="oc rv" style="--d:${i * 70}ms"><a href="#/c/${c}"><h3>${CN[c]}</h3><p>${count(inC(c).length)}</p><span class="rd"><img src="img/${s}s.webp" alt="" loading="lazy" width="520" height="650"></span><span class="ib dk">${ic('up')}</span></a></li>`).join(''), 'oc3', 'المناسبات')}</section>
+      ${reel([['eve', '852223900-0'], ['naim', '691409126-0'], ['jal', '401725550-1'], ['eid', '1128641307-1'], ['eng', '1094073018-1'], ['mat', '1058381480-0']].map(([c, s], i) => `<li class="oc rv" style="--d:${i * 70}ms"><a href="#/c/${c}"><h3>${CN[c]}</h3><p>${cnt(c)}</p><span class="rd"><img src="img/${s}s.webp" alt="" loading="lazy" width="520" height="650"></span><span class="ib dk">${ic('up')}</span></a></li>`).join(''), 'oc3', 'المناسبات')}</section>
 
     <section class="sec wrap"><div class="tb1 rv" role="group" aria-label="نوع الفستان">${Object.keys(DIM).map(c => `<button data-tab="${c}" aria-pressed="${c === tabC}">${CN[c].replace('فساتين ', '')}</button>`).join('')}</div><div class="tp" id="tp">${tabP(tabC)}</div></section>
 
@@ -152,18 +157,18 @@
   const fbody = () => { const b = (k, v, h, c = '') => `<button class="${c}" data-f="${k}:${v}" aria-pressed="${flt[k] === v}">${h}</button>`; return `<details open><summary>المقاس</summary><div class="szs">${Object.keys(SZ).map(z => b('size', z, z, 'sz')).join('')}</div></details><details open><summary>اللون</summary><div class="cs">${COL.map(c => b('col', c, `<i style="background:${HEX[c]}"></i>${c}`, 'cl')).join('')}</div></details><details open><summary>السعر بالريال</summary><div class="ps">${Object.entries(PR).map(([k, v]) => b('price', k, v[0], 'chip')).join('')}</div></details>` };
   function cat(c) {
     const l = listFor(c), nf = ['size', 'col', 'price'].filter(k => flt[k]).length;
-    return `<div class="wrap ph1">${crumb(c === 'all' ? 'التشكيلة' : `<a href="#/c/all">التشكيلة</a><i></i>${CN[c]}`)}<h1>${c === 'all' ? 'التشكيلة' : CN[c]}</h1><p>${c === 'sale' ? 'المنتجات المخفّضة لا تُستبدل ولا تُسترجع.' : c === 'fav' ? 'الفساتين التي حفظتِها.' : 'مقاسات بالسنتيمتر، وموعد وصول واضح لكل فستان.'}</p></div>
-      <nav class="cc wrap" aria-label="الأقسام"><ul>${[['all', 'كل الفساتين', '687013286-1'], ...CATS].filter(x => x[0] !== c).map(x => `<li><a href="#/c/${x[0]}"><img src="img/${{ eve: '852223900-0', best: '1829927516-0' }[x[0]] || x[2]}s.webp" alt="" width="520" height="650"><span><b>${x[1]}</b><small>${count(x[0] === 'all' ? P.length : inC(x[0]).length)}</small></span></a></li>`).join('')}</ul></nav>
-      <div class="wrap cat"><div class="tools"><button class="btn o" data-open="filter">${ic('tune')}تصفية${nf ? `<b class="cnt">${nf}</b>` : ''}</button><span class="cn" aria-live="polite">${count(l.length)}</span><select class="fs" data-flt="sort" aria-label="الترتيب">${[['def', 'المتوفر أولاً'], ['lo', 'الأقل سعراً'], ['hi', 'الأعلى سعراً']].map(z => `<option value="${z[0]}" ${flt.sort === z[0] ? 'selected' : ''}>${z[1]}</option>`).join('')}</select></div>
+    return `<div class="wrap ph1">${crumb(c === 'all' ? 'التشكيلة' : `<a href="#/c/all">التشكيلة</a><i></i>${SUBN[c] ? `<a href="#/c/eve">${CN.eve}</a><i></i>` : ''}${CN[c]}`)}<h1>${c === 'all' ? 'التشكيلة' : CN[c]}</h1><p>${c === 'sale' ? 'المنتجات المخفّضة لا تُستبدل ولا تُسترجع.' : c === 'fav' ? 'الفساتين التي حفظتِها.' : 'مقاسات بالسنتيمتر، وموعد وصول واضح لكل فستان.'}</p>${SUB.eve.includes(c) || c === 'eve' ? `<nav class="sbn" aria-label="نوع فستان السهرة">${[['eve', 'الكل'], ['long', 'طويلة'], ['midi', 'ميدي']].map(x => `<a href="#/c/${x[0]}" ${x[0] === c ? 'aria-current="page"' : ''}>${x[1]}</a>`).join('')}</nav>` : ''}</div>
+      <nav class="cc wrap" aria-label="الأقسام"><ul>${[['all', 'كل الفساتين', '687013286-1'], ...CATS].filter(x => x[0] !== c).map(x => `<li><a href="#/c/${x[0]}"><img src="img/${x[2]}s.webp" alt="" width="520" height="650"><span><b>${x[1]}</b><small>${x[0] === 'all' ? count(P.length) : cnt(x[0])}</small></span></a></li>`).join('')}</ul></nav>
+      <div class="wrap cat"><div class="tools"><button class="btn o" data-open="filter">${ic('tune')}تصفية${nf ? `<b class="cnt">${nf}</b>` : ''}</button><span class="cn" aria-live="polite">${cnt(c, l.length)}</span><select class="fs" data-flt="sort" aria-label="الترتيب">${[['def', 'المتوفر أولاً'], ['lo', 'الأقل سعراً'], ['hi', 'الأعلى سعراً']].map(z => `<option value="${z[0]}" ${flt.sort === z[0] ? 'selected' : ''}>${z[1]}</option>`).join('')}</select></div>
       <aside class="sb1" aria-label="التصفية">${fbody()}</aside>
       <div>${nf ? `<div class="tags">${['size', 'col', 'price'].filter(k => flt[k]).map(k => { const t = k === 'price' ? PR[flt.price][0] + ' ريال' : flt[k]; return `<button class="tag" data-off="${k}" aria-label="إزالة ${t}">${t}${ic('x')}</button>` }).join('')}<button class="lk" data-clear>إلغاء التصفية</button></div>` : ''}
-      ${l.length ? `<ul class="grid">${l.map((p, i) => card(p, i)).join('')}</ul>` : `<div class="none"><h2>${c === 'fav' && !nf ? 'ما حفظتِ فساتين بعد' : 'لا يوجد فستان بهذه المواصفات'}</h2><p>${c === 'fav' && !nf ? 'اضغطي على القلب فوق أي فستان ليظهر هنا.' : 'جرّبي لوناً أو مقاساً آخر.'}</p>${nf ? '<button class="btn" data-clear>إلغاء التصفية</button>' : '<a class="btn" href="#/c/all">كل الفساتين</a>'}</div>`}</div></div>`;
+      ${l.length ? `<ul class="grid">${l.map((p, i) => card(p, i)).join('')}</ul>` : `<div class="none"><h2>${c === 'fav' && !nf ? 'ما حفظتِ فساتين بعد' : 'لا يوجد فستان بهذه المواصفات'}</h2><p>${c === 'fav' && !nf ? 'اضغطي على القلب فوق أي فستان ليظهر هنا.' : 'جرّبي لوناً أو مقاساً آخر.'}</p>${nf ? '<button class="btn" data-clear>إلغاء التصفية</button>' : '<a class="btn" href="#/c/all">كل الفساتين</a>'}</div>`}</div></div>${c === 'eid' && !nf ? `<section class="sec wrap">${hd('جلابيات تناسب العيد', '', pill('#/c/jal', 'عرض الكل'), 'st')}${reel(inC('jal').map((p, i) => card(p, i)).join(''), 'c4', 'جلابيات')}</section>` : ''}`;
   }
 
   /* ---------- صفحة الفستان ---------- */
   function pdp(p) {
     chosen = my && p.z.some(z => z[0] === my && z[1]) ? my : null;
-    const sale = p.r > p.p, near = P.filter(x => x.id !== p.id && x.c[0] === p.c[0] && (x.col === p.col || x.c.some(c => c !== 'eve' && c !== 'new' && p.c.includes(c)))).slice(0, 8), K = Array.from({ length: p.k }, (_, k) => k), vid = VID.includes(p.id);
+    const sale = p.r > p.p, near = P.filter(x => x.id !== p.id && x.c[0] === p.c[0] && (x.col === p.col || x.c.some(c => c !== 'eve' && c !== 'new' && p.c.includes(c)))).concat(P.filter(x => x.id !== p.id && x.c[0] === (p.c[0] === 'eid' ? 'jal' : p.c[0]))).filter((x, i, l) => l.indexOf(x) === i).slice(0, 8), K = Array.from({ length: p.k }, (_, k) => k), vid = VID.includes(p.id);
     const shots = K.map(k => `<li><img src="${im(p.id, k)}" alt="${full(p)}، صورة ${k + 1} من ${p.k}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} width="1000" height="1250"></li>`);
     if (vid) shots.splice(['882965731', '2091716487', '1128641307'].includes(p.id) ? p.k : 1, 0, `<li class="vv"><video src="img/vid/${p.id}.mp4" poster="img/vid/${p.id}.webp" muted loop playsinline preload="none" data-auto aria-label="فيديو ${full(p)}"></video><button class="ib" data-vone aria-label="إيقاف الفيديو">${ic('pause')}</button></li>`);
     return `<div class="wrap">${crumb(`<a href="#/c/${p.c[0]}">${CN[p.c[0]]}</a>`, p.n)}</div><article class="pdp">
@@ -176,7 +181,7 @@
         <p class="arr">${ic('truck')}<span>لو طلبتِ اليوم يصلك بين <strong>${fd(early())}</strong> و<strong>${fd(late())}</strong>. ${p.p >= FREE ? 'الشحن مجاني.' : 'الشحن: جدة 40 ريال، مكة 50 ريال.'}${ev ? `<br>${verdict(sale)}` : ''}</span></p>
         <div class="acc">
           <details open><summary>عن الفستان</summary><p>${p.d}</p></details>
-          <details><summary>القياسات والعناية</summary><dl>${p.len ? `<div><dt>الطول</dt><dd>${p.len} سم</dd></div>` : ''}<div><dt>العارضة تلبس</dt><dd>مقاس S</dd></div><div><dt>العناية</dt><dd>بخار بحرارة منخفضة، ويُجفف بالتعليق</dd></div></dl></details>
+          <details><summary>القياسات والعناية</summary><dl>${p.len ? `<div><dt>الطول</dt><dd>${p.len} سم</dd></div>` : ''}${p.len ? '<div><dt>العارضة تلبس</dt><dd>مقاس S</dd></div>' : ''}<div><dt>العناية</dt><dd>بخار بحرارة منخفضة، ويُجفف بالتعليق</dd></div></dl></details>
           <details><summary>الشحن والاستبدال</summary><dl><div><dt>جدة</dt><dd>${p.p >= FREE ? 'مجاني' : R(40)}</dd></div><div><dt>مكة</dt><dd>${p.p >= FREE ? 'مجاني' : R(50)}</dd></div>${sale ? '<div><dt>الاستبدال</dt><dd>غير متاح للمخفّض</dd></div>' : '<div><dt>استبدال المقاس</dt><dd>خلال يومين من الاستلام</dd></div><div><dt>رسوم الاستبدال</dt><dd>35 مع المندوب، 60 لباقي المدن</dd></div>'}</dl></details>
         </div>
         <a class="btn o wide" href="${WA}" target="_blank" rel="noopener">محتارة؟ كلّمينا على الواتساب</a>
@@ -189,7 +194,7 @@
   /* ---------- النوافذ ---------- */
   const head = t => `<div class="dh"><h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${ic('x')}</button></div>`;
   const V = {
-    menu: () => head('الأقسام') + `<div class="db"><nav class="mn"><a href="#/c/all"><img src="img/221796130-0s.webp" alt="" width="56" height="68"><span>كل الفساتين<small>${count(P.length)}</small></span></a>${CATS.map(c => `<a href="#/c/${c[0]}"><img src="img/${c[2]}s.webp" alt="" width="56" height="68"><span>${c[1]}<small>${count(P.filter(p => p.c.includes(c[0])).length)}</small></span></a>`).join('')}</nav><nav class="mx" aria-label="روابط"><a href="#/c/fav">المفضلة</a><a href="${SITE}/redirect/pages/1625268268" target="_blank" rel="noopener">الشحن والتوصيل</a><a href="${SITE}/redirect/pages/2076944751" target="_blank" rel="noopener">الاستبدال والاسترجاع</a><a href="${WA}" target="_blank" rel="noopener">تواصلي معنا على الواتساب</a></nav></div>`,
+    menu: () => head('الأقسام') + `<div class="db"><nav class="mn"><a href="#/c/all"><img src="img/221796130-0s.webp" alt="" width="56" height="68"><span>كل الفساتين<small>${count(P.length)}</small></span></a>${CATS.map(c => { const l = (c, x = '') => `<a href="#/c/${c[0]}" ${x}><img src="img/${c[2]}s.webp" alt="" width="56" height="68"><span>${c[1]}<small>${cnt(c[0])}</small></span></a>`; return SUB[c[0]] ? `<div class="mg">${l(c)}<button class="ib" data-sub aria-expanded="true" aria-label="أقسام ${c[1]}">${ic('go')}</button><div>${SUB[c[0]].map(k => l([k, ...SUBN[k]])).join('')}</div></div>` : l(c) }).join('')}</nav><nav class="mx" aria-label="روابط"><a href="#/c/fav">المفضلة</a><a href="${SITE}/redirect/pages/1625268268" target="_blank" rel="noopener">الشحن والتوصيل</a><a href="${SITE}/redirect/pages/2076944751" target="_blank" rel="noopener">الاستبدال والاسترجاع</a><a href="${WA}" target="_blank" rel="noopener">تواصلي معنا على الواتساب</a></nav></div>`,
     search: () => head('بحث') + `<div class="db wrap" style="width:100%"><div class="sf">${ic('search')}<input type="search" id="q" placeholder="اسم الفستان أو لونه أو قماشه" aria-label="بحث" autocomplete="off"></div><div class="chips" style="margin:12px 0">${COL.map(c => `<button class="chip" data-q="${c}">${c}</button>`).join('')}</div><div id="hits" aria-live="polite"></div></div>`,
     pick: p => head('اختاري المقاس') + `<div class="db"><div class="pk"><img src="${im(p.id, 0, 's')}" alt=""><div><h3>${full(p)}</h3><p class="ds">${p.s}</p>${price(p)}</div></div><div id="szbox">${sizes(p, chosen)}<p class="szn" aria-live="polite">${szNote(p, chosen)}</p></div>${p.r > p.p ? '<p class="warn">مخفّض، فلا يُستبدل ولا يُسترجع.</p>' : ''}</div><div class="df"><button class="btn wide" data-add="${p.id}">أضيفي للسلة</button></div>`,
     filter: () => head('تصفية') + `<div class="db">${fbody()}</div><div class="df"><button class="btn wide" data-close>عرض ${count(listFor(route()[1]).length)}</button></div>`,
@@ -303,6 +308,9 @@
     if (b = q('[data-q1]')) { const [i, d] = b.dataset.q1.split(':').map(Number); bag[i].q = Math.max(1, (bag[i].q || 1) + d); store.set('bag', bag); badge(); const y = $('#cart .db').scrollTop; open('cart'); $('#cart .db').scrollTop = y; return ($(`[data-q1="${i}:${d}"]:not(:disabled)`) || $(`[data-q1="${i}:1"]`)).focus() }
     if (b = q('[data-reel]')) { const l = $('.reel', b.closest('.rl')), s = l.children[1].offsetLeft - l.children[0].offsetLeft; return l.scrollBy({ left: s * Math.max(1, Math.floor(l.clientWidth / Math.abs(s)) - 1) * b.dataset.reel, behavior: 'smooth' }) }
     if (b = q('[data-vgo]')) return vgo.step(+b.dataset.vgo);
+    $$('.dd').forEach(x => { if (x !== q('.dd') || q('.dd a')) { x.classList.remove('op'); $('button', x).setAttribute('aria-expanded', false) } });
+    if (b = q('[data-dd]')) return b.setAttribute('aria-expanded', b.parentElement.classList.toggle('op'));
+    if (b = q('[data-sub]')) return b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
     if (b = q('[data-hero]')) return hero(+b.dataset.hero);
     if (q('[data-hstop]')) return hero(0, 1);
     if (b = q('[data-n]')) { const x = $('#qn'); x.textContent = Math.max(1, +x.textContent + +b.dataset.n); return }
@@ -341,11 +349,11 @@
   });
   $$('dialog').forEach(d => d.addEventListener('cancel', e => { e.preventDefault(); close(d) }));
 
-  $('#nav').innerHTML = [['all', 'التشكيلة'], ...['eve', 'eng', 'jal', 'sale'].map(c => [c, CN[c]])].map(c => `<a href="#/c/${c[0]}">${c[1]}</a>`).join('');
+  $('#nav').innerHTML = MAIN.map(c => SUB[c] ? `<div class="dd"><a href="#/c/${c}">${CN[c]}</a><button data-dd aria-expanded="false" aria-label="أقسام ${CN[c]}">${ic('go')}</button><div class="ddm">${SUB[c].map(k => `<a href="#/c/${k}">${CN[k]}</a>`).join('')}</div></div>` : `<a href="#/c/${c}">${CN[c]}</a>`).join('');
   $('#bar').innerHTML = mq(['الشحن مجاني من 699 ريال', 'مقاسات من XS إلى XXXXL', 'قسّمي المبلغ على 4 دفعات', 'موعد الوصول واضح قبل الطلب'], '');
   const wide = matchMedia('(min-width:768px)');
   const links = (t, l) => `<details ${wide.matches ? 'open' : ''}><summary>${t}</summary><ul>${l.map(x => `<li><a href="${x[1]}" ${x[1][0] === '#' ? '' : 'target="_blank" rel="noopener"'}>${x[0]}</a></li>`).join('')}</ul></details>`, pg = i => `${SITE}/redirect/pages/${i}`;
-  $('#foot').innerHTML = `<div class="wrap fg"><div class="fl"><img src="img/logo.webp" alt="ماقلا" width="420" height="276" loading="lazy"><p>علامة سعودية لفساتين السهرة والمناسبات.</p><a class="btn o" href="${WA}" target="_blank" rel="noopener">تواصلي على الواتساب</a></div>${links('التسوق', [['كل الفساتين', '#/c/all'], ['وصل حديثاً', '#/c/new'], ['الأكثر مبيعاً', '#/c/best'], ['عروض', '#/c/sale']])}${links('المساعدة', [['دليل المقاسات', pg(1029124897)], ['الشحن والتوصيل', pg(1625268268)], ['الاستبدال والاسترجاع', pg(2076944751)]])}${links('ماقلا', [['من نحن', pg(155201404)], ['شهادة العلامة التجارية', pg(1149995128)], ['سياسة الخصوصية', pg(1543531373)], ['الشروط والأحكام', pg(910614385)]])}${links('تابعينا', NET)}</div>
+  $('#foot').innerHTML = `<div class="wrap fg"><div class="fl"><img src="img/logo.webp" alt="ماقلا" width="420" height="276" loading="lazy"><p>علامة سعودية لفساتين السهرة والمناسبات.</p><a class="btn o" href="${WA}" target="_blank" rel="noopener">تواصلي على الواتساب</a></div>${links('التسوق', MAIN.map(c => [CN[c], '#/c/' + c]))}${links('المساعدة', [['دليل المقاسات', pg(1029124897)], ['الشحن والتوصيل', pg(1625268268)], ['الاستبدال والاسترجاع', pg(2076944751)]])}${links('ماقلا', [['من نحن', pg(155201404)], ['شهادة العلامة التجارية', pg(1149995128)], ['سياسة الخصوصية', pg(1543531373)], ['الشروط والأحكام', pg(910614385)]])}${links('تابعينا', NET)}</div>
     <div class="wrap legal"><span>جميع الحقوق محفوظة لعلامة ماقلا</span><span>السجل التجاري 7017601928، الرقم الضريبي 310658617200003</span></div>`;
   wide.addEventListener('change', () => $$('#foot details').forEach(d => d.open = wide.matches));
   preset(); badge(); draw();
