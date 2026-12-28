@@ -99,8 +99,6 @@
     <section class="hero" aria-label="أحدث الإطلالات">${SL.map(([id, t, c, s], i) => `<div class="sl${i ? '' : ' on'}" ${i ? 'inert' : ''}>${[1, 0, 2].map(k => `<img class="k${k}" src="${im(id, k)}" alt="${k ? '' : full(by[id])}" width="1000" height="1250" ${i ? 'loading="lazy"' : k ? '' : 'fetchpriority="high"'}>`).join('')}<div class="tx">${i ? `<h2>${t}</h2>` : `<h1>${t}</h1>`}<p>${s || `${full(by[id])}، ${R(by[id].p)}`}</p><a class="btn w" href="#/c/${c}">${c === 'all' ? 'تسوّقي الآن' : 'شوفي ' + CN[c]}</a></div></div>`).join('')}
       <div class="hp"><button class="ib" data-hero="-1" aria-label="الإطلالة السابقة">${ic('go')}</button><a href="#/p/${SL[0][0]}">${full(by[SL[0][0]])}</a><button class="ib" data-hero="1" aria-label="الإطلالة التالية">${ic('go')}</button><button class="ib" data-hstop aria-label="إيقاف التبديل">${ic('pause')}</button></div></section>
 
-    <ul class="tr1" aria-label="مزايا المتجر">${[['truck', 'شحن مجاني', 'من 699 ريال'], ['fit', 'XS إلى XXXXL', 'مقاسات لكل قوام'], ['split', '4 دفعات', 'قسّمي المبلغ'], ['cal', 'موعد واضح', 'قبل ما تطلبي']].map(x => `<li>${ic(x[0])}<span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul>
-
     <nav class="cir" aria-label="الأقسام"><ul>${[['eid', '1128641307-1'], ['long', '852223900-1'], ['midi', '425022835-1'], ['naim', '2013857411-1'], ['mat', '1997586975-0'], ['jal', '364606712-1']].map(c => `<li><a href="#/c/${c[0]}"><span><img src="img/${c[1]}s.webp" alt="" width="140" height="140"></span>${CN[c[0]]}</a></li>`).join('')}</ul></nav>
 
     <section class="sec wrap">${hd('الأكثر مبيعاً', 'فساتين اختارتها عميلات ماقلا', pill('#/c/best', 'عرض الكل'), 'st')}<ul class="grid g4">${best.map((p, i) => card(p, i)).join('')}</ul></section>
@@ -358,7 +356,7 @@
   $$('dialog').forEach(d => d.addEventListener('cancel', e => { e.preventDefault(); close(d) }));
 
   $('#nav').innerHTML = MAIN.map(c => SUB[c] ? `<div class="dd"><a href="#/c/${c}">${CN[c]}</a><button data-dd aria-expanded="false" aria-label="أقسام ${CN[c]}">${ic('go')}</button><div class="ddm">${SUB[c].map(k => `<a href="#/c/${k}">${CN[k]}</a>`).join('')}</div></div>` : `<a href="#/c/${c}">${CN[c]}</a>`).join('');
-  $('#bar').innerHTML = mq(['علامة سعودية لفساتين السهرة', 'توصيل لكل مدن المملكة', 'استبدال المقاس خلال يومين من الاستلام', 'تفصيل على قياسك في فساتين مختارة'], '');
+  $('#bar').innerHTML = mq(['الشحن مجاني من 699 ريال', 'مقاسات من XS إلى XXXXL', 'قسّمي المبلغ على 4 دفعات', 'موعد الوصول واضح قبل الطلب'], '');
   const wide = matchMedia('(min-width:768px)');
   const links = (t, l) => `<details ${wide.matches ? 'open' : ''}><summary>${t}</summary><ul>${l.map(x => `<li><a href="${x[1]}" ${x[1][0] === '#' ? '' : 'target="_blank" rel="noopener"'}>${x[0]}</a></li>`).join('')}</ul></details>`, pg = i => `${SITE}/redirect/pages/${i}`;
   $('#foot').innerHTML = `<div class="wrap fg"><div class="fl"><img src="img/logo.webp" alt="ماقلا" width="420" height="276" loading="lazy"><p>علامة سعودية لفساتين السهرة والمناسبات.</p><a class="btn o" href="${WA}" target="_blank" rel="noopener">تواصلي على الواتساب</a></div>${links('التسوق', MAIN.map(c => [CN[c], '#/c/' + c]))}${links('المساعدة', [['دليل المقاسات', pg(1029124897)], ['الشحن والتوصيل', pg(1625268268)], ['الاستبدال والاسترجاع', pg(2076944751)]])}${links('ماقلا', [['من نحن', pg(155201404)], ['شهادة العلامة التجارية', pg(1149995128)], ['سياسة الخصوصية', pg(1543531373)], ['الشروط والأحكام', pg(910614385)]])}${links('تابعينا', NET)}</div>
