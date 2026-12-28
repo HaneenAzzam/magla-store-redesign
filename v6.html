@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ماقلا | فساتين سهرة</title>
+<meta name="description" content="فساتين سهرة وخطوبة وجلابيات من ماقلا. المقاس بالسنتيمتر، وموعد الوصول وتكلفة الشحن واضحة قبل الطلب.">
+<meta name="theme-color" content="#5F0711">
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v6.css?v=691f7340">
+<link rel="preload" href="fonts/alexvar-arabic.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">انتقلي إلى المحتوى</a>
+<p class="bar">الشحن مجاني للطلبات من 699 ريال</p>
+<header class="top" id="top">
+  <button class="ib only-m" data-open="menu" aria-label="القائمة"><svg><use href="#i-menu"/></svg></button>
+  <a class="logo" href="#/" aria-label="ماقلا، الصفحة الرئيسية"><img src="img/logo.webp" alt="ماقلا" width="420" height="276"></a>
+  <nav class="nav" aria-label="الأقسام" id="nav"></nav>
+  <div class="acts">
+    <button class="ib" data-open="search" aria-label="بحث"><svg><use href="#i-search"/></svg></button>
+    <a class="ib only-d" href="#/c/fav" aria-label="المفضلة"><svg><use href="#i-heart"/></svg></a>
+    <button class="ib bagb" data-open="cart" aria-label="السلة"><svg><use href="#i-bag"/></svg><b class="cnt" id="cnt">(0)</b></button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<nav class="tabb" id="tabb" aria-label="التنقل السريع">
+  <a href="#/"><svg aria-hidden="true"><use href="#i-home"/></svg>الرئيسية</a>
+  <button data-open="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>الأقسام</button>
+  <button data-open="search"><svg aria-hidden="true"><use href="#i-search"/></svg>بحث</button>
+  <a href="#/c/fav"><svg aria-hidden="true"><use href="#i-heart"/></svg>المفضلة</a>
+  <button data-open="cart" id="tcart"><svg aria-hidden="true"><use href="#i-bag"/></svg>السلة<i id="cnt2" hidden></i></button>
+</nav>
+
+<dialog class="sheet side" id="menu" aria-label="القائمة"></dialog>
+<dialog class="sheet full" id="search" aria-label="بحث"></dialog>
+<dialog class="sheet side end" id="cart" aria-label="سلة التسوق"></dialog>
+<dialog class="sheet up" id="pick" aria-label="اختيار المقاس"></dialog>
+<dialog class="sheet up" id="finder" aria-label="اعرفي مقاسك"></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 8h17M3.5 16h11"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8.5h14l1 12H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2c0 6-8.500 11-8.500 11Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7.500h14M9.500 7.500V5h5v2.500M7 7.500l.8 12h8.400l.8-12M10.500 11v5M13.500 11v5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.500 12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.500-6.500z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4zM15.500 9.500a3.500 3.500 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4zM16 10l4.500 4.500M20.500 10 16 14.500"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+<symbol id="i-truck" viewBox="0 0 32 32"><path d="M3 8h16v14H3zM19 13h6l4 5v4H19z"/><circle cx="9" cy="23" r="2.500"/><circle cx="24" cy="23" r="2.500"/></symbol>
+<symbol id="i-fit" viewBox="0 0 32 32"><path d="M16 8.500a2.500 2.500 0 1 1 2.500-2.500c0 2-2.500 2-2.500 4.500L3.500 20c-1 1-.5 2.500 1 2.500h23c1.500 0 2-1.500 1-2.500L16 10.500"/></symbol>
+<symbol id="i-split" viewBox="0 0 32 32"><rect x="3" y="7.500" width="26" height="17" rx="2"/><path d="M3 13h26M8 19.500h5M18 19.500h2M23 19.500h2"/></symbol>
+<symbol id="i-seal" viewBox="0 0 32 32"><path d="m16 3 3.500 2.700 4.400-.200 1.200 4.300 3.700 2.400L27.200 16l1.600 3.800-3.700 2.400-1.200 4.300-4.400-.200L16 29l-3.500-2.700-4.400.200-1.200-4.300-3.700-2.400L4.800 16l-1.600-3.800 3.700-2.400 1.200-4.300 4.400.200z"/><path d="m11.500 16.200 3.200 3.200 6-6.400"/></symbol>
+<symbol id="i-tape" viewBox="0 0 24 24"><path d="M2.500 8.500h19v7h-19zM6.500 8.500v3M10 8.500v4M13.500 8.500v3M17 8.500v4"/></symbol>
+</defs></svg>
+<script src="data.js?v=c68811b7"></script>
+<script src="data6.js?v=be9498f2"></script>
+<script src="v6.js?v=1f1cbc9e"></script>
+</body>
+</html>
