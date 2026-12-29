@@ -84,6 +84,10 @@
   const TINT = { 'أحمر': '687013286-1', 'أخضر': '852223900-1', 'أسود': '2003031962-1', 'أبيض': '1831896519-1', 'بيج': '221796130-1', 'وردي': '741653752-1', 'أصفر': '1480092490-1', 'أزرق': '2109545017-0', 'بني': '1750397130-1', 'بنفسجي': '1722716527-0' };
   const FB = ['1829927516', '475275068', '540639496'];
   let fb = FB[0];
+  // تبويبات الأقسام
+  const DIM = { eve: '221796130-4', naim: '802043704-3', jal: '1847376537-4', eng: '1831896519-1', mat: '1997586975-0' };
+  let tabC = 'eve';
+  const tabP = c => `<a class="bn" href="#/c/${c}"><img src="img/${DIM[c]}.webp" alt="" loading="lazy" width="1000" height="1250"><span><b>${CN[c]}</b><small>${cnt(c)}<em>عرض الكل</em></small></span></a>${reel((inC(c).length > 4 ? inC(c).filter(p => !DIM[c].startsWith(p.id)) : inC(c)).slice(0, 8).map((p, i) => card(p, i)).join(''), 'c2', CN[c])}`;
   const cmp = id => { const p = by[id]; return `<div class="cmp" style="--x:50%"><img src="${im(id, 1)}" alt="${full(p)} من الخلف" loading="lazy" width="1000" height="1250"><img class="fr" src="${im(id, 0)}" alt="${full(p)} من الأمام" loading="lazy" width="1000" height="1250"><span class="tg a">من الأمام</span><span class="tg b">من الخلف</span><i>${ic('swap')}</i><input type="range" min="0" max="100" value="50" aria-label="حرّكي لرؤية ${full(p)} من الأمام والخلف"></div>` };
   const FAQ = [
     ['كيف أعرف مقاسي؟', 'قيسي الصدر والخصر والأرداف بالسنتيمتر، واكتبيها في <button class="lk" data-open="finder">حاسبة المقاس</button>. نعطيك المقاس المناسب من جدول ماقلا.'],
@@ -115,6 +119,8 @@
       ${reel([['eve', '852223900-0'], ['naim', '691409126-0'], ['jal', '401725550-1'], ['eid', '1128641307-1'], ['eng', '1094073018-1'], ['mat', '1058381480-0']].map(([c, s], i) => `<li class="oc rv" style="--d:${i * 70}ms"><a href="#/c/${c}"><h3>${CN[c]}</h3><p>${cnt(c)}</p><span class="rd"><img src="img/${s}s.webp" srcset="img/${s}s.webp 520w, img/${s}.webp 1000w" sizes="(min-width:768px) 30vw, 66vw" alt="" loading="lazy" width="520" height="650"></span><span class="ib dk">${ic('up')}</span></a></li>`).join(''), 'oc3', 'المناسبات')}</section>
 
     <section class="sec wrap fbk"><div class="fbt">${hd('شوفيه من الأمام والخلف', 'حرّكي الخط على الصورة', '', 'st')}<div class="fbl">${FB.map(id => `<button class="fbb" data-fb="${id}" aria-pressed="${id === fb}"><img src="${im(id, 0, 's')}" alt="" loading="lazy" width="80" height="100"><span><b>${by[id].n}</b><small>${by[id].s}</small><strong>${R(by[id].p)}</strong></span></button>`).join('')}</div><a class="btn" id="fbg" href="#/p/${fb}">تفاصيل ${full(by[fb])}</a></div><div class="rv" id="cmp">${cmp(fb)}</div></section>
+
+    <section class="sec wrap" aria-label="فساتين كل قسم"><div class="tb1 rv" role="group" aria-label="نوع الفستان">${Object.keys(DIM).map(c => `<button data-tab="${c}" aria-pressed="${c === tabC}">${CN[c].replace('فساتين ', '')}</button>`).join('')}</div><div class="tp" id="tp">${tabP(tabC)}</div></section>
 
     <section class="sec wrap"><div class="fnd rv"><img src="img/2003031962-1.webp" alt="" loading="lazy" width="1000" height="1250"><div><h2>اعرفي مقاسك</h2><p>ثلاثة قياسات بالسنتيمتر، ونقول لك مقاسك من جدول ماقلا.</p><ul>${['الصدر', 'الخصر', 'الأرداف'].map(x => `<li>${ic('tape')}${x}</li>`).join('')}</ul><button class="btn" data-open="finder">احسبي مقاسك</button></div></div></section>
 
@@ -338,6 +344,7 @@
     if (q('[data-hstop]')) return hero(0, 1);
     if (b = q('[data-n]')) { const x = $('#qn'); x.textContent = Math.max(1, +x.textContent + +b.dataset.n); return }
     if (b = q('[data-col]')) return open('look', b.dataset.col);
+    if (b = q('[data-tab]')) { tabC = b.dataset.tab; $$('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b)); const t = $('#tp'); t.innerHTML = tabP(tabC); t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); $$('.rv', t).forEach(x => x.classList.add('on')); return reels(t) }
     if (b = q('[data-fb]')) { fb = b.dataset.fb; $$('[data-fb]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#cmp').innerHTML = cmp(fb); const a = $('#fbg'); a.href = '#/p/' + fb; a.textContent = 'تفاصيل ' + full(by[fb]); return }
     $$('.hs[aria-expanded=true]').forEach(x => { if (x !== q('.hs')) x.setAttribute('aria-expanded', false) });
     if (b = q('[data-hs]')) return b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
