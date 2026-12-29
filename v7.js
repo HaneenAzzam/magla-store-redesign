@@ -111,6 +111,9 @@
 
     <section class="sec wrap">${hd('أحدث التشكيلة', 'فساتين وصلت حديثاً')}${reel(fresh.map((p, i) => card(p, i)).join(''), 'c4', 'أحدث التشكيلة')}<p class="mid">${pill('#/c/new', 'كل الجديد')}</p></section>
 
+    <section class="sec wrap find">${hd('لكل مناسبة فستانها', '', pill('#/c/all', 'كل الأقسام'), 'st')}
+      ${reel([['eve', '852223900-0'], ['naim', '691409126-0'], ['jal', '401725550-1'], ['eid', '1128641307-1'], ['eng', '1094073018-1'], ['mat', '1058381480-0']].map(([c, s], i) => `<li class="oc rv" style="--d:${i * 70}ms"><a href="#/c/${c}"><h3>${CN[c]}</h3><p>${cnt(c)}</p><span class="rd"><img src="img/${s}s.webp" srcset="img/${s}s.webp 520w, img/${s}.webp 1000w" sizes="(min-width:768px) 30vw, 66vw" alt="" loading="lazy" width="520" height="650"></span><span class="ib dk">${ic('up')}</span></a></li>`).join(''), 'oc3', 'المناسبات')}</section>
+
     <section class="sec wrap fbk"><div class="fbt">${hd('شوفيه من الأمام والخلف', 'حرّكي الخط على الصورة', '', 'st')}<div class="fbl">${FB.map(id => `<button class="fbb" data-fb="${id}" aria-pressed="${id === fb}"><img src="${im(id, 0, 's')}" alt="" loading="lazy" width="80" height="100"><span><b>${by[id].n}</b><small>${by[id].s}</small><strong>${R(by[id].p)}</strong></span></button>`).join('')}</div><a class="btn" id="fbg" href="#/p/${fb}">تفاصيل ${full(by[fb])}</a></div><div class="rv" id="cmp">${cmp(fb)}</div></section>
 
     <section class="sec wrap"><div class="fnd rv"><img src="img/2003031962-1.webp" alt="" loading="lazy" width="1000" height="1250"><div><h2>اعرفي مقاسك</h2><p>ثلاثة قياسات بالسنتيمتر، ونقول لك مقاسك من جدول ماقلا.</p><ul>${['الصدر', 'الخصر', 'الأرداف'].map(x => `<li>${ic('tape')}${x}</li>`).join('')}</ul><button class="btn" data-open="finder">احسبي مقاسك</button></div></div></section>
