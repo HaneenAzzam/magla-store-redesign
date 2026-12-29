@@ -104,7 +104,7 @@
     <section class="sec wrap">${hd('الأكثر مبيعاً', 'فساتين اختارتها عميلات ماقلا', pill('#/c/best', 'عرض الكل'), 'st')}<ul class="grid g4">${best.map((p, i) => card(p, i)).join('')}</ul></section>
 
     <section class="sec vids" aria-labelledby="vh"><div class="hd rv"><div><h2 id="vh">شوفي الفستان بالحركة</h2><p>${VID.length} فستاناً مصوّرة فيديو</p></div></div>
-      <ul class="vt" tabindex="0" aria-label="فيديوهات الفساتين">${VID.map(id => `<li><video src="img/vid/${id}.mp4" poster="img/vid/${id}.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="فيديو ${full(by[id])}"></video><div class="vb"><button class="ib" data-vplay aria-label="تشغيل فيديو ${by[id].n}">${ic('play')}</button>${id === MUTE ? '' : `<button class="ib" data-vsnd aria-label="تشغيل الصوت">${ic('mute')}</button>`}</div>${mini(by[id])}</li>`).join('')}</ul>
+      <ul class="vt" tabindex="0" aria-label="فيديوهات الفساتين">${VID.map(id => `<li><video src="img/vid/${id}.mp4" poster="img/vid/${id}.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="فيديو ${full(by[id])}"></video><video class="pv" src="img/vid/s/${id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="pi">${ic('play')}</span><div class="vb"><button class="ib" data-vplay aria-label="تشغيل فيديو ${by[id].n}">${ic('play')}</button>${id === MUTE ? '' : `<button class="ib" data-vsnd aria-label="تشغيل الصوت">${ic('mute')}</button>`}</div>${mini(by[id])}</li>`).join('')}</ul>
       <div class="vp"><button class="ib" data-vgo="-1" aria-label="الفيديو السابق">${ic('go')}</button><span class="vc" aria-live="polite"></span><button class="ib" data-vgo="1" aria-label="الفيديو التالي">${ic('go')}</button></div></section>
 
     <section class="sec wrap">${hd('قالوا عن ماقلا', 'من صفحة آراء العملاء في المتجر', '', 'st')}${reel(SAY.map((s, i) => `<li class="say rv" style="--d:${i * 70}ms">${ic('quote')}<blockquote>${s[0]}</blockquote><p><b>${s[1]}</b>مشترية موثّقة</p></li>`).join(''), 'c3 sy', 'آراء العملاء')}</section>
@@ -221,17 +221,30 @@
   /* ---------- التنقل ---------- */
   const route = () => { const m = location.hash.match(/^#\/([cp])\/(\w+)/); return m && (m[1] === 'p' ? by[m[2]] : CN[m[2]]) ? [m[1], m[2]] : ['h'] };
   const preset = () => { const s = new URLSearchParams(location.hash.split('?')[1] || ''), g = k => s.get(k) || null; flt = { size: SZ[g('size')] ? g('size') : null, col: COL.includes(g('col')) ? g('col') : null, price: PR[g('price')] ? g('price') : null, sort: 'def' } };
-  /* ---------- الفيديوهات: واحد فقط يعمل في كل مرة ---------- */
+  /* ---------- الفيديوهات: الوسط يعمل كاملاً، والجوانب الظاهرة تتحرك بنسخة خفيفة صامتة ---------- */
   let vgo = () => { };
   function vids() {
     const t = $('.vt'); if (!t) return;
     const L = [...t.children]; let cur = -1, seen = false, stop = matchMedia('(prefers-reduced-motion:reduce)').matches, snd = false, wait;
     const sync = () => L.forEach((li, i) => {
-      const v = $('video', li), on = i === cur && seen && !stop, a = $('[data-vplay]', li), b = $('[data-vsnd]', li); li.classList.toggle('on', i === cur); $('.vb', li).inert = i !== cur; $('.mini', li).inert = i !== cur; v.muted = !snd;
+      const v = $('video', li), on = i === cur && seen && !stop, a = $('[data-vplay]', li), b = $('[data-vsnd]', li); li.classList.toggle('on', i === cur); t.classList.toggle('still', stop); $('.vb', li).inert = i !== cur; $('.mini', li).inert = i !== cur; v.muted = !snd;
       on ? v.play().catch(() => { if (snd) { snd = false; v.muted = true; v.play().catch(() => { }) } }) : v.pause();
       a.innerHTML = ic(stop ? 'play' : 'pause'); a.setAttribute('aria-label', (stop ? 'تشغيل' : 'إيقاف') + ' فيديو ' + by[VID[i]].n); if (b) { b.innerHTML = ic(snd ? 'snd' : 'mute'); b.setAttribute('aria-label', snd ? 'كتم الصوت' : 'تشغيل الصوت') }
+      side(li, i)
     });
-    const set = i => { if (i === cur) return; cur = i; $('.vc').textContent = `${i + 1} من ${L.length}`; sync() };
+    // نسخة الجوانب: تعمل لكل بطاقة ظاهرة، وتبقى فوق الوسط حتى يبدأ فيديوه الكامل من نفس اللحظة
+    const side = (li, i) => {
+      const v = $('video', li), q = $('.pv', li), m = t.getBoundingClientRect(), r = li.getBoundingClientRect(), vis = r.right > m.left - 40 && r.left < m.right + 40;
+      const on = seen && !stop && vis && !(i === cur && li.classList.contains('full'));
+      if (!on) return q.pause();
+      if (q.paused) q.play().then(() => t.classList.remove('still')).catch(e => { if (e.name === 'NotAllowedError') t.classList.add('still') });
+    };
+    L.forEach((li, i) => {
+      const v = $('video', li), q = $('.pv', li); v.muted = q.muted = true;
+      q.addEventListener('playing', () => { if (i !== cur) li.classList.remove('full'); li.classList.add('mv') });
+      v.addEventListener('playing', () => { if (i !== cur) return; if (li.classList.contains('mv') && !li.classList.contains('full') && Math.abs(v.currentTime - q.currentTime) > .3) v.currentTime = q.currentTime; li.classList.add('full'); q.pause() });
+    });
+    const set = i => { if (i === cur) return; const o = L[cur]; if (o) { const q = $('.pv', o); if (q.readyState) q.currentTime = $('video', o).currentTime % 6 } cur = i; $('.vc').textContent = `${i + 1} من ${L.length}`; sync() };
     // العرض دائري: ننقل البطاقات البعيدة من طرف لآخر حتى يبقى فيديو على الجهتين دائماً
     let hold = false;
     const ring = () => {
@@ -240,14 +253,14 @@
       const x = L[cur].getBoundingClientRect().left, mid = n >> 1;
       t.style.scrollSnapType = 'none';
       if (at < mid) for (let k = at; k < mid; k++) t.prepend(t.lastElementChild); else for (let k = at; k > mid; k--) t.append(t.firstElementChild);
-      t.scrollLeft += L[cur].getBoundingClientRect().left - x; t.style.scrollSnapType = '';
+      t.scrollLeft += L[cur].getBoundingClientRect().left - x; t.style.scrollSnapType = ''; sync(); // نقل البطاقة يوقف فيديوها
     };
     const near = () => { const m = t.getBoundingClientRect(), c = m.left + m.width / 2; let b = 0, d = 1e9; L.forEach((li, i) => { const r = li.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - c); if (x < d) { d = x; b = i } }); return b };
     // بعد ضغطة زر نكمل إلى الفيديو المطلوب، وبعد السحب باليد نأخذ الأقرب للوسط
     let aim = false;
-    const settle = () => { if (aim) { const r = L[cur].getBoundingClientRect(), m = t.getBoundingClientRect(); if (Math.abs(r.left + r.width / 2 - m.left - m.width / 2) > 3) return mid(L[cur], 'smooth'); aim = false } set(near()); if (!hold) ring() };
+    const settle = () => { if (aim) { const r = L[cur].getBoundingClientRect(), m = t.getBoundingClientRect(); if (Math.abs(r.left + r.width / 2 - m.left - m.width / 2) > 3) return mid(L[cur], 'smooth'); aim = false } set(near()); if (!hold) ring(); L.forEach(side) };
     t.addEventListener('wheel', () => aim = false, { passive: true });
-    t.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(settle, 110) }, { passive: true });
+    let sT = 0; t.addEventListener('scroll', () => { if (performance.now() - sT > 120) { sT = performance.now(); L.forEach(side) } clearTimeout(wait); wait = setTimeout(settle, 110) }, { passive: true });
     t.addEventListener('touchstart', () => { hold = true; aim = false }, { passive: true }); ['touchend', 'touchcancel'].forEach(k => t.addEventListener(k, e => { hold = e.touches.length > 0; t.dispatchEvent(new Event('scroll')) }, { passive: true }));
     t.addEventListener('click', e => { const li = e.target.closest('.vt li'), i = L.indexOf(li); if (i >= 0 && i !== cur) return vgo(i); if (e.target.closest('[data-vsnd]')) snd = !snd; else if (e.target.closest('[data-vplay],video')) stop = !stop; else return; sync() });
     t.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); vgo(cur + d) } });

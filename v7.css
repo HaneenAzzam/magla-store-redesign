@@ -94,7 +94,7 @@ details p .lk{min-height:0;display:inline}
 
 /* الفيديوهات */
 .vt{--w:min(74vw,320px);display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;padding-inline:calc(50% - var(--w)/2)}.vt::-webkit-scrollbar{display:none}.vt li{flex:none;width:var(--w);aspect-ratio:9/16;scroll-snap-align:center;scroll-snap-stop:always;position:relative;border-radius:var(--r);overflow:hidden;background:#222;transform:scale(.93);transition:transform .5s var(--soft)}.vt li.on{transform:none}
-.vt video{height:100%;cursor:pointer}.vb{position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;opacity:0;transition:opacity .3s}.vb .ib{background:#0007;color:#fff}.on .vb{opacity:1}.vt .mini{position:absolute;inset:auto 10px 10px;border:0}
+.vt video{height:100%;cursor:pointer}.vt .pv{position:absolute;inset:0;opacity:0;pointer-events:none}.vt .mv .pv{opacity:1}.vt .mv.on.full .pv{opacity:0}.pi{position:absolute;top:10px;inset-inline-start:10px;width:44px;height:44px;border-radius:50%;background:#0007;color:#fff;display:none;place-items:center;pointer-events:none}.still li:not(.on) .pi{display:grid}.vb{position:absolute;top:10px;inset-inline:10px;display:flex;justify-content:space-between;opacity:0;transition:opacity .3s}.vb .ib{background:#0007;color:#fff}.on .vb{opacity:1}.vt .mini{position:absolute;inset:auto 10px 10px;border:0}
 .vp,.vc{display:flex;align-items:center;justify-content:center}.vp{width:max-content;margin:20px auto 0;border:1px solid var(--line);border-radius:30px;font-size:var(--s)}.vc{min-width:76px}
 
 /* عن ماقلا */
