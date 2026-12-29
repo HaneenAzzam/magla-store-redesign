@@ -122,8 +122,6 @@
 
     <section class="sec wrap fbk"><div class="fbt">${hd('شوفيه من الأمام والخلف', 'حرّكي الخط على الصورة', '', 'st')}<div class="fbl">${FB.map(id => `<button class="fbb" data-fb="${id}" aria-pressed="${id === fb}"><img src="${im(id, 0, 's')}" alt="" loading="lazy" width="80" height="100"><span><b>${by[id].n}</b><small>${by[id].s}</small><strong>${R(by[id].p)}</strong></span></button>`).join('')}</div><a class="btn" id="fbg" href="#/p/${fb}">تفاصيل ${full(by[fb])}</a></div><div class="rv" id="cmp">${cmp(fb)}</div></section>
 
-    <section class="sec wrap"><div class="fnd rv"><img src="img/2003031962-1.webp" alt="" loading="lazy" width="1000" height="1250"><div><h2>اعرفي مقاسك</h2><p>ثلاثة قياسات بالسنتيمتر، ونقول لك مقاسك من جدول ماقلا.</p><ul>${['الصدر', 'الخصر', 'الأرداف'].map(x => `<li>${ic('tape')}${x}</li>`).join('')}</ul><button class="btn" data-open="finder">احسبي مقاسك</button></div></div></section>
-
     <section class="sec wrap when"><div class="rv"><h2>متى مناسبتك؟</h2><p>اكتبي التاريخ، ونقول لك إن كان الفستان يصل قبلها.</p>
       <form id="when"><select name="dd" aria-label="اليوم" required><option value="">اليوم</option>${Array.from({ length: 31 }, (_, i) => `<option ${evd()?.getDate() === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><select name="mm" aria-label="الشهر" required><option value="">الشهر</option>${MON.map((m, i) => `<option value="${i}" ${evd()?.getMonth() === i ? 'selected' : ''}>${m}</option>`).join('')}</select><button class="btn">تأكدي</button></form><output aria-live="polite">${verdict()}</output></div></section>
 
