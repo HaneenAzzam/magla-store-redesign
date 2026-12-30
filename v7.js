@@ -130,7 +130,7 @@
 
     <section class="sec wrap faq"><h2 class="rv">أسئلة تتكرر</h2><div>${FAQ.map(f => `<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>
 
-    <section class="sec wrap soc"><div class="fan">${['1094073018-1', '1883704942-0', '852223900-2', '741653752-0', '1480092490-1'].map(s => `<img src="img/${s}.webp" alt="" loading="lazy" width="1000" height="1250">`).join('')}</div><h2>تابعي جديد ماقلا</h2><p>${NET.map(x => `<a class="btn o" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</p><a class="lk" href="${SITE}/redirect/pages/155201404" target="_blank" rel="noopener">من نحن</a></section>`;
+    <section class="sec soc"><div class="fan" aria-hidden="true">${['852223900-2', '1094073018-1', '1883704942-0', '691409126-3', '221796130-1', '741653752-0', '2003031962-0', '1480092490-1', '142633104-1'].map((s, i) => `<img src="img/${s}.webp" alt="" style="--i:${i}" loading="lazy" width="1000" height="1250">`).join('')}</div><h2>تابعي جديد ماقلا</h2><p>${NET.map(x => `<a class="btn o" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</p><a class="lk" href="${SITE}/redirect/pages/155201404" target="_blank" rel="noopener">من نحن</a></section>`;
   }
   const NET = [['إنستغرام', 'https://www.instagram.com/magla_sa'], ['تيك توك', 'https://tiktok.com/@magla_dresses'], ['سناب شات', 'https://snapchat.com/add/magla_dresses']];
 
