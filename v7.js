@@ -115,7 +115,7 @@
 
     <section class="sec wrap">${hd('أحدث التشكيلة', 'فساتين وصلت حديثاً')}${reel(fresh.map((p, i) => card(p, i)).join(''), 'c4', 'أحدث التشكيلة')}<p class="mid">${pill('#/c/new', 'كل الجديد')}</p></section>
 
-    <section class="sec wrap">${hd('اعرفي مقاسك', 'فساتين متوفرة من XS إلى XXL', pill('#/c/all', 'عرض الكل'), 'st')}<div class="bs"><ul class="grid">${['1193326347', '687013286', '1228004545', '217250787'].map((i, k) => card(by[i], k)).join('')}</ul><div class="bn rv"><img src="img/2003031962-1.webp" alt="" loading="lazy" width="1000" height="1250"><span><b>الصدر والخصر والأرداف</b><small>ثلاثة قياسات بالسنتيمتر، ونقول لك مقاسك<button class="btn w" data-open="finder">احسبي مقاسك</button></small></span></div></div></section>
+    <section class="sec wrap">${hd('اعرفي مقاسك', 'فساتين متوفرة من XS إلى XXL', pill('#/c/all', 'عرض الكل'), 'st')}<div class="bs"><div class="bn rv"><img src="img/2003031962-1.webp" alt="" loading="lazy" width="1000" height="1250"><span><b>الصدر والخصر والأرداف</b><small>ثلاثة قياسات بالسنتيمتر، ونقول لك مقاسك<button class="btn w" data-open="finder">احسبي مقاسك</button></small></span></div><ul class="grid">${['1193326347', '687013286', '1228004545', '217250787'].map((i, k) => card(by[i], k)).join('')}</ul></div></section>
 
     <section class="sec wrap">${hd('قالوا عن ماقلا', 'من صفحة آراء العملاء في المتجر', '', 'st')}${reel(SAY.map((s, i) => `<li class="say rv" style="--d:${i * 70}ms"><div><img src="img/rev/${s[2]}.webp" alt="" loading="lazy" width="200" height="200"><p><b>${s[1]}</b>مشترية موثّقة</p></div><blockquote>${s[0]}</blockquote></li>`).join(''), 'sy', 'آراء العميلات')}</section>
 
