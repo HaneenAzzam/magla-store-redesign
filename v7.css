@@ -197,3 +197,14 @@ dialog.sheet{border:0;padding:0;margin:0;color:var(--ink);background:#fff;max-wi
 @media(min-width:1300px){.cat .grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.mq{overflow-x:auto}}
 @media(min-width:768px) and (max-width:1299px){.look h2{font-size:2rem}.look .tx{width:min(31%,360px)}}
+
+/* متى مناسبتك: صورة خلف النموذج، والكلام تحت الوجه */
+.wb{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r);color:#fff;display:grid;align-items:end;min-height:620px;padding:0 18px 24px}
+.wb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 0;z-index:-2}
+.wb>div::before{content:"";position:absolute;inset:-150px -40px -60px;z-index:-1;background:linear-gradient(#14110f00,#14110f73 95px,#14110fb3 170px,#14110fd1)}
+.wb>div{width:100%;position:relative}.wb p{color:#fff}.wb form{margin-top:16px}
+.wb select{background-color:#fff;color:var(--ink);border-color:#fff}
+.wb .btn{background:#ecdfcf;color:var(--ink)}@media(hover:hover){.wb .btn:hover{background:#fff;color:var(--ink)}}
+.wb :focus-visible{outline-color:#fff}
+@media(min-width:768px){.wb{min-height:660px;padding:0 32px 44px}.wb>img{object-position:50% 0}}
+@media(min-width:1300px){.wb{min-height:780px;padding-bottom:56px}}
