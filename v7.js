@@ -107,6 +107,8 @@
 
     <section class="sec wrap">${hd('الأكثر مبيعاً', 'فساتين اختارتها عميلات ماقلا', pill('#/c/best', 'عرض الكل'), 'st')}<ul class="grid g4">${best.map((p, i) => card(p, i)).join('')}</ul></section>
 
+    <section class="sec sale"><div class="wrap">${hd('عروض محدودة', 'خصم يصل إلى ' + cut(sale[0]) + '%. المخفّض لا يُستبدل ولا يُسترجع.', '<a class="btn w" href="#/c/sale">كل العروض</a>', 'st')}${reel(sale.map((p, i) => `<li class="dl1 rv" style="--d:${i * 70}ms"><a href="#/p/${p.id}"><img src="${im(p.id, 0)}" alt="${full(p)}" loading="lazy" width="1000" height="1250"><span class="bg off">خصم ${cut(p)}%</span><span class="ov"><b>${p.n}</b>${price(p)}</span></a></li>`).join(''), 'c3', 'العروض')}</div></section>
+
     <section class="sec vids" aria-labelledby="vh"><div class="hd rv"><div><h2 id="vh">شوفي الفستان بالحركة</h2><p>${VID.length} فستاناً مصوّرة فيديو</p></div></div>
       <ul class="vt" tabindex="0" aria-label="فيديوهات الفساتين">${VID.map(id => `<li><video src="img/vid/${id}.mp4" poster="img/vid/${id}.webp" width="576" height="1024" muted loop playsinline preload="none" aria-label="فيديو ${full(by[id])}"></video><video class="pv" src="img/vid/s/${id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="pi">${ic('play')}</span><div class="vb"><button class="ib" data-vplay aria-label="تشغيل فيديو ${by[id].n}">${ic('play')}</button>${id === MUTE ? '' : `<button class="ib" data-vsnd aria-label="تشغيل الصوت">${ic('mute')}</button>`}</div>${mini(by[id])}</li>`).join('')}</ul>
       <div class="vp"><button class="ib" data-vgo="-1" aria-label="الفيديو السابق">${ic('go')}</button><span class="vc" aria-live="polite"></span><button class="ib" data-vgo="1" aria-label="الفيديو التالي">${ic('go')}</button></div></section>
@@ -125,8 +127,6 @@
       <form id="when"><select name="dd" aria-label="اليوم" required><option value="">اليوم</option>${Array.from({ length: 31 }, (_, i) => `<option ${evd()?.getDate() === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><select name="mm" aria-label="الشهر" required><option value="">الشهر</option>${MON.map((m, i) => `<option value="${i}" ${evd()?.getMonth() === i ? 'selected' : ''}>${m}</option>`).join('')}</select><button class="btn">تأكدي</button></form><output aria-live="polite">${verdict()}</output></div></section>
 
     <section class="sec wrap">${hd('تسوّقي باللون', 'اضغطي على لونك لتشوفي فساتينه')}<div class="hu"><ul>${Object.entries(TINT).map(([c, s], i) => `<li class="rv" style="--d:${i * 50}ms;--c:${HEX[c]}"><button data-col="${c}"><span><img src="img/${s}s.webp" alt="" loading="lazy" width="520" height="650"></span>${c}</button></li>`).join('')}</ul></div></section>
-
-    <section class="sec sale"><div class="wrap">${hd('عروض محدودة', 'خصم يصل إلى ' + cut(sale[0]) + '%. المخفّض لا يُستبدل ولا يُسترجع.', '<a class="btn w" href="#/c/sale">كل العروض</a>', 'st')}${reel(sale.map((p, i) => `<li class="dl1 rv" style="--d:${i * 70}ms"><a href="#/p/${p.id}"><img src="${im(p.id, 0)}" alt="${full(p)}" loading="lazy" width="1000" height="1250"><span class="bg off">خصم ${cut(p)}%</span><span class="ov"><b>${p.n}</b>${price(p)}</span></a></li>`).join(''), 'c3', 'العروض')}</div></section>
 
     <section class="sec wrap faq"><h2 class="rv">أسئلة تتكرر</h2><div>${FAQ.map(f => `<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>
 
